@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ana Vitória ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    color:white;
+    padding:40px;
+    max-width:700px;
+    animation:fadeIn 2s ease;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+    text-shadow:0 0 15px rgba(255,255,255,.5);
+}
+
+p{
+    font-size:1.3rem;
+    line-height:1.8;
+}
+
+.nome{
+    color:#fff8b0;
+    font-weight:bold;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation:float 8s linear infinite;
+    opacity:.7;
+}
+
+button{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    font-size:1rem;
+    cursor:pointer;
+    background:white;
+    color:#ff4d88;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.mensagem{
+    margin-top:25px;
+    opacity:0;
+    transition:1s;
+}
+
+.mensagem.show{
+    opacity:1;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100px);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>❤️ Ana Vitória ❤️</h1>
+
+    <p>
+        Entre todas as coincidências da vida,
+        a minha favorita foi encontrar você.
+        <br><br>
+        Seu sorriso ilumina meus dias e sua presença
+        torna tudo mais especial.
+    </p>
+
+    <button onclick="mostrarMensagem()">
+        Clique aqui 💌
+    </button>
+
+    <div class="mensagem" id="mensagem">
+        <p>
+            <br>
+            <span class="nome">Ana Vitória</span>,
+            você é uma das pessoas mais incríveis que já conheci.
+            Obrigado por existir e por fazer parte dos meus pensamentos
+            todos os dias. ❤️
+            <br><br>
+            Com carinho,
+            <br>
+            <strong>Victor</strong>
+        </p>
+    </div>
+</div>
+
+<script>
+function mostrarMensagem(){
+    document.getElementById("mensagem").classList.add("show");
+}
+
+// Corações flutuando
+for(let i=0;i<25;i++){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (5 + Math.random()*5) + "s";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
